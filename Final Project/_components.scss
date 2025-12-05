@@ -1,0 +1,65 @@
+.btnCustom {
+   width: 220px;
+   height: 40px;
+   border-color: $colorRed;
+   background-color: $colorRed;
+   font-size: 20px;
+   font-weight: bold;
+   text-transform: capitalize;
+   color: white;
+   letter-spacing: 2px;
+   border-radius: 0;
+   transition: .7s;
+
+   &:hover {
+      letter-spacing: 4px;
+      color: white;
+      border-color: white;
+   }
+}
+
+.btnBase {
+   padding: .5rem 1.2rem;
+   color: $colorBlue;
+   border: 1px solid $colorBlue ;
+   border-radius: 0;
+   text-transform: capitalize;
+
+   &:hover {
+      background-color: $colorLightblue ;
+   }
+}
+
+.link {
+   color: $colorBlue;
+   text-transform: capitalize;
+
+   &:hover {
+      text-decoration: underline;
+   }
+}
+
+.btnBlue {
+   padding: .5rem 1.2rem;
+   color: white;
+   /* border: 1px solid $colorBlue ; */
+   border-radius: 0;
+   text-transform: capitalize;
+   background-color: $colorBlue;
+
+   &:hover {
+      background-color: $colorDarkblue ;
+   }
+}
+
+.w-82 {
+   width: 82%;
+}
+
+.fs-14 {
+   font-size: 14px;
+}
+
+.fs-17 {
+   font-size: 17px;
+}

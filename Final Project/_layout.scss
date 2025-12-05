@@ -1,0 +1,883 @@
+//header
+.headerIndex {
+    letter-spacing: -.1px;
+    font-size: 16px;
+
+    .main {
+        .collapse {
+            a {
+                @include hoverText(rgb(0 123 192));
+            }
+
+            .nav-item {
+                .dropdown-menu {
+                    .title {
+                        font-size: 16px;
+                    }
+
+                    a {
+                        font-size: 15px;
+                        @include hoverText(black);
+                    }
+
+                    .dropdown-item {
+                        &:hover {
+                            background-color: transparent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .subNav {
+        a {
+            transition: .5s;
+            @include hoverBg;
+        }
+
+        span {
+            letter-spacing: normal;
+            word-spacing: normal;
+        }
+    }
+
+    .breadCrumb {
+        @include flex;
+        margin: 1rem auto;
+
+        li {
+            a {
+                @include hoverLink($colorBlue);
+            }
+
+            &::before {
+                display: none;
+            }
+        }
+    }
+}
+
+// Index
+// banner top
+.bannerTop {
+    background-image: url(img/bannerTop.webp);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    position: relative;
+
+    .bannerCaption {
+        position: absolute;
+        top: 25%;
+        left: 10%;
+
+        h2 {
+            color: black;
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px white;
+        }
+
+        p {
+            color: white;
+            font-size: 2rem;
+            text-shadow: 1px 1px 5px black;
+            margin-bottom: 3rem;
+        }
+    }
+}
+
+// products
+.cardSection {
+
+    .card {
+        transition: .5s;
+
+        &:hover {
+            color: $colorBlue
+        }
+
+        @include hoverScale;
+        border-radius: 0 !important;
+
+        .img {
+            overflow: hidden;
+
+            img {
+                transition: .5s;
+                border-radius: 0 !important;
+            }
+        }
+    }
+}
+
+// explore
+.explore {
+    .title {
+        @include flex;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(6, auto);
+        grid-template-rows: 55% 45%;
+        gap: 20px;
+
+        .card {
+            background-color: $colorLightgray;
+            border-radius: 0;
+
+            img {
+                border-radius: 0;
+            }
+
+            span {
+                font-size: 13px;
+            }
+
+            &:hover .card-body {
+                color: $colorBlue;
+            }
+        }
+
+        .card1 {
+            grid-column: 1/4;
+        }
+
+        .card2 {
+            grid-column: 4/-1;
+        }
+
+        .card3 {
+            grid-column: 1/3;
+        }
+
+        .card4 {
+            grid-column: 3/5;
+        }
+
+        .card5 {
+            grid-column: 5/-1;
+        }
+
+    }
+}
+
+// news
+.news {
+    .card {
+        position: relative;
+        overflow: hidden;
+        width: 260px;
+        height: 335px;
+
+        .img {
+            position: relative;
+            overflow: hidden;
+
+            .mask {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 20%;
+                left: 0;
+                background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.495));
+                transition: .8s;
+                z-index: 10;
+            }
+        }
+
+        &:hover .img .mask {
+            top: 0;
+        }
+
+        .card-body {
+            .positionHover {
+                position: absolute;
+                bottom: -17%;
+                transition: .7s;
+
+                &:hover svg {
+                    color: $colorRed;
+                }
+            }
+
+            h6 {
+                margin-top: 1rem;
+            }
+        }
+
+        &:hover .positionHover {
+            bottom: 3%;
+            color: black;
+        }
+    }
+}
+
+// website
+.website {
+    .col-11 div {
+        @include cardStyle($colorDark)
+    }
+}
+
+// contact
+.contact {
+    background-color: $colorLightgray;
+
+    .row {
+        padding: 4rem 4.5rem 4.5rem;
+
+        h3 {
+            font-size: 1.65rem;
+        }
+    }
+}
+
+// job
+.job {
+    .col-11 div {
+        @include cardStyle($colorBlue);
+
+        &:hover {
+            background-color: $colorDarkblue;
+        }
+    }
+}
+
+//Careers
+.careersBanner {
+    background-image: url(img/careers/banner.webp);
+
+    .mask {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .bannerCaption {
+        left: 50%;
+        top: 40%;
+        transform: translateX(-50%);
+
+        h2,
+        p {
+            color: white;
+            text-shadow: 1px 1px 5px black;
+        }
+
+        .btnCustom:hover {
+            border-color: $colorDarkred;
+            background-color: $colorDarkred;
+        }
+    }
+}
+
+.mainCareers {
+    h2 {
+        font-size: 2.2rem;
+    }
+
+    nav {
+        border-top: 1px solid $colorTextgray;
+        border-bottom: 1px solid $colorTextgray;
+        padding: 1.5rem 0;
+        margin: 5rem 0;
+        font-size: 1.1rem;
+
+        span {
+            margin-right: 2rem;
+            cursor: pointer;
+            @include hoverText;
+        }
+    }
+
+    .about {
+        background-color: $colorLightgray;
+        padding: 2rem;
+
+        h2,
+        p {
+            width: 60%;
+        }
+
+        hr {
+            width: 10%;
+            height: 2px;
+            margin: .5rem 0 1.5rem;
+            background-color: $colorRed;
+            border: none;
+            opacity: 1;
+        }
+    }
+
+    .stands {
+        button {
+            padding: 0 !important;
+            cursor: pointer;
+
+            .navTitle {
+                @include flex;
+                margin: 1rem 1rem 1rem 0;
+                color: black;
+                @include hoverText;
+            }
+        }
+
+        .tab-content {
+            .navCaption {
+                background-color: $colorLightgray !important;
+
+                a {
+                    color: $colorBlue;
+                    text-transform: capitalize;
+
+                    &:hover {
+                        color: $colorDarkblue;
+                    }
+                }
+            }
+        }
+
+    }
+
+    .offers {
+        .btnBase {
+            color: white;
+            background-color: $colorBlue;
+
+            &:hover {
+                background-color: $colorDarkblue;
+            }
+        }
+    }
+
+}
+
+.share {
+    a {
+        margin: 0 1rem;
+
+        &:hover {
+            color: $colorBlue;
+        }
+    }
+}
+
+// Press
+.headerPress {
+    a {
+        @include hoverText(rgb(0 123 192));
+    }
+
+    .header-icon {
+        .position-absolute {
+            padding: 0 !important;
+            width: 15px !important;
+            height: 15px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            top: 5px;
+        }
+    }
+
+    .subNav {
+        a {
+            margin-right: 5px;
+        }
+    }
+}
+
+// slide show
+.slideShow {
+    .carousel-indicators {
+        bottom: -6%;
+
+        button {
+            background-color: $colorBlue;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+    }
+
+    .carousel-inner {
+        display: flex;
+       /*  justify-content: center; */
+
+        .carousel-item {
+            .card {
+                /* width: 40%; */
+
+                .card-body {
+                    line-height: normal;
+                    background-color: $colorLightgray;
+
+                    .btn {
+                        border-radius: 0;
+                        background-color: $colorBlue;
+                        font-size: 18px;
+                        padding: 10px 15px;
+                        position: relative;
+                        overflow: hidden;
+                        &::after{
+                            content: "";
+                            width: 100%;
+                            height: 100%;
+                            background-color: rgba(0, 0, 0, 0.123);
+                            position: absolute;
+                            top: 100%;
+                            left: 0;
+                            transition: .5s;
+                        }
+                        &:hover::after{
+                            top: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+// search
+.search {
+    .nav {
+        background-color: $colorLightgray;
+        height: 3.1rem;
+
+        /* .nav-link {
+            background-color: $colorBggray;
+        } */
+        .searchItem {
+            width: 42%;
+
+            .searchBox {
+                @include flex(start);
+                height: 3.1rem;
+                background-color: $colorBggray;
+                margin: 0 2rem;
+                border-bottom: 1px solid black;
+
+                &:hover {
+                    background-color: $colorTextgray;
+                }
+
+                input {
+                    border: none;
+                    background-color: transparent;
+
+                    &::placeholder {
+                        color: black;
+                    }
+                }
+            }
+        }
+
+        .filter {
+            color: $colorBlue;
+            height: 3.1rem;
+            border-radius: 0;
+
+            &:hover {
+                background-color: $colorLightblue;
+            }
+        }
+
+    }
+
+    .tab-content {
+        background-color: $colorLightgray;
+
+        .filterItem {
+            .checkItem {
+                div {
+                    cursor: pointer;
+                    @include hoverText;
+
+                    input {
+                        width: 1rem;
+                        height: 1rem;
+                        background-color: $colorGray;
+                        margin-right: 10px;
+                    }
+                }
+
+            }
+        }
+    }
+
+}
+
+//news
+.pressRelease{
+    .row {
+        img {
+            height: 12.8rem;
+        }
+
+        .card {
+            width: auto;
+            height: auto;
+
+            .card-body {
+                background-color: $colorLightgray;
+
+                h4 {
+                    svg {
+                        opacity: 0;
+                        transition: .7s;
+                    }
+                }
+
+                .d-flex {
+                    color: $colorBlue;
+
+                    &:hover {
+                        color: $colorDarkblue;
+                    }
+
+                    .icon {
+                        opacity: 0;
+                        transition: .7s;
+
+                        svg {
+                            margin-left: .5rem;
+                        }
+                    }
+
+                }
+            }
+
+            &:hover h4 svg {
+                opacity: 1;
+            }
+
+            &:hover .card-body .icon {
+                opacity: 1;
+            }
+
+            &:hover .card-body {
+                background-color: $colorBggray2;
+            }
+        }
+    }
+}
+
+// Contact
+.mainContact {
+    .contactItem {
+        nav {
+            border-bottom: 1px solid black;
+            padding-bottom: 5px;
+
+            .nav {
+                border: none;
+
+                .nav-link {
+                    border: none;
+                    color: $colorDarkgray;
+                    @include hoverText;
+                }
+            }
+        }
+
+        .mail {
+            .contactContent {
+                .formContainer {
+                    .inputCover {
+                        padding: 2px 10px 0;
+                        margin: 1rem 0;
+                        border-bottom: 1px solid black;
+                        background-color: $colorBggray2;
+
+                        textarea {
+                            width: 100%;
+                            background-color: transparent;
+                            border: none;
+                        }
+
+                        &:hover {
+                            background-color: $colorBggray;
+                        }
+
+                        label {
+                            font-size: 13px;
+                        }
+                    }
+
+                    input {
+                        width: 100%;
+                        border: none;
+                        padding: 0;
+                        background-color: transparent;
+                    }
+
+                    .notice{
+                        color: $colorBlue;
+                        text-decoration: underline;
+                        &:hover{
+                            color: $colorDarkblue;
+                        }
+                    }
+
+                    .security{
+                        .inputCover{
+                            padding: 0;
+                            border: none;
+                            input{
+                                padding:10px;
+                            }
+                            label{
+                                width: 100%;
+                                border-top: 1px solid black;
+                                padding-left: 10px;
+                                background-color: $colorLightblue;
+                            }
+                        }
+                    }
+
+                    .btnBlue{
+                        background-color: $colorBlue !important;
+                        color: white;
+                        width: auto !important;
+                        padding: .5rem 1rem !important;
+                        margin: 1.2rem 0;
+                        font-size: 17px;
+                        &:hover{
+                            background-color: $colorDarkblue !important;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+    .worldwide{
+        .btnBase {
+            color: white;
+            background-color: $colorBlue;
+
+            &:hover {
+                background-color: $colorDarkblue;
+            }
+        }
+    }
+}
+
+// footer
+footer {
+    background-color: $colorDark;
+    color: whitesmoke;
+
+    .container {
+        padding: 1rem 0 2rem 0;
+
+        .search {
+            @include flex;
+
+            .searchBox {
+                @include flex;
+                background-color: $colorDarkgray;
+                width: 50%;
+                border-bottom: 1px solid white;
+
+                &:hover {
+                    background-color: $colorGray;
+                }
+
+                input {
+                    border: none;
+                    background: transparent;
+
+                    &::placeholder {
+                        color: $colorTextgray;
+                        font-size: 1.2rem;
+                        padding: 0 .5rem;
+                    }
+                }
+
+                a {
+                    padding: .7rem;
+
+                    svg {
+                        fill: white;
+                    }
+
+                    &:hover {
+                        background-color: $colorTextgray;
+                    }
+                }
+
+            }
+        }
+
+        .socialMedia {
+            @include flex;
+            margin: 4rem 0 1rem 0;
+
+            span {
+                font-size: 1.6rem;
+            }
+
+            a {
+                padding: .7rem;
+
+                svg {
+                    fill: white;
+                }
+
+                &:hover svg {
+                    fill: $colorTextgray;
+                }
+            }
+        }
+
+        .generalLink {
+            border-bottom: 1px solid $colorTextgray;
+            padding-bottom: 3.5rem;
+
+            a {
+                font-size: 1.1rem;
+                margin-right: 1.5rem;
+                @include hoverLink($colorLightblue);
+            }
+        }
+
+        .corporateLink {
+            @include flex;
+            align-items: flex-start;
+            margin: 1.5rem 0;
+
+            a {
+                margin-right: 1.5rem;
+                font-size: 14px;
+                @include hoverLink($colorLightblue);
+            }
+        }
+
+    }
+}
+
+.footerPress{
+    background-color: white;
+    color: black;
+    .footerContainer{
+        margin: 0;
+        background-color: $colorLightgray;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    header .main .nav-item .nav-link {
+        font-size: 15px !important;
+    }
+
+    .podcast{
+            width: 95% !important;
+            p{
+                font-size: 1rem !important;
+            }
+    }
+
+    .careersBanner .bannerCaption {
+        top: 30%;
+    }
+
+}
+
+@media screen and (max-width:992px) {
+
+    .bannerTop{
+        .bannerCaption{
+            h2{
+                font-size: 3rem;
+            }
+        }
+    }
+
+    .explore .grid {
+        grid-template-rows: 37% 37% 26%;
+
+        .card1 {
+            grid-column: 1/-1;
+        }
+
+        .card2 {
+            grid-column: 1/-1;
+        }
+    }
+
+    .about {
+
+        h2,
+        p {
+            width: 100%;
+        }
+    }
+
+    .mainContact {
+        .contactItem{
+            .contactContent {
+                width: 100% !important;
+            }
+                .w-50{
+                    width: 100% !important;
+                }
+            }
+        }
+}
+
+@media screen and (max-width:768px) {
+    .bannerTop{
+        .bannerCaption{
+            left: 2%;
+        }
+    }
+
+    .grid {
+        grid-template-rows: repeat(5, auto);
+
+        .card3 {
+            grid-column: 1/-1;
+        }
+
+        .card4 {
+            grid-column: 1/-1;
+        }
+
+        .card5 {
+            grid-column: 1/-1;
+        }
+    }
+
+    footer {
+        .searchBox {
+            width: 90% !important;
+        }
+    }
+
+}
+
+
+@media screen and (max-width:576px) {
+    .bannerTop {
+        min-width: 100%;
+
+        .bannerCaption {
+            h2 {
+                font-size: 3rem;
+            }
+
+            p {
+                font-size: 1.5rem;
+            }
+        }
+    }
+
+}
